@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="piekno.css">
+    <title>Kostki</title>
+</head>
+<body>
+    <div id="machanie">
+        <H1><b>Machnij Kostką ...<b></b></H1>
+        <br>
+        <div class="gif-container">
+            <img src="./kostka_def.gif" alt="Animowany GIF" id="animated-gif" 
+            onmouseover="changeImage(this, './kostka_ani.gif')" 
+            onmouseout="changeImage(this, './kostka_def.gif')"
+            onclick="swapImage(this)">
+        </div>
+    </div>
+
+    <div id="pozycjonowanie">
+
+        <div id="statystyki1">
+            <p class="wertykalny-tekst"><b>Aktualny wynik</b></p>
+
+        </div>
+        <div id="statystyki2">
+            <hr class="pozioma-linia">
+            <span id="pek"><p>dfbdfb</p></span>
+             <br> 
+            <p>Ostatnie wyniki:</p>
+            <br>
+            <table id="tabelka">
+                <tr>
+                    <th><b>Nr losowania</b></th>
+                    <!-- <td><b>1</b></td> -->
+                </tr>
+                <tr>
+                    <th>Wynik</th>
+                    <!-- <td id="masakra">Dane</td> -->
+                </tr>
+
+                
+            </table>
+            <br><br>
+
+            <table id="tabelka2">
+                <tr>
+                    <th>Wynik</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                </tr>
+                <tr>
+                    <td>Częstotliwość wypadania</td>
+                    <td class="jedyneczka">0</td>
+                    <td class="dwojeczka">0</td>
+                    <td class="trojeczka">0</td>
+                    <td class="czworeczka">0</td>
+                    <td class="piateczka">0</td>
+                    <td class="szosteczka">0</td>
+                </tr>
+            </table>
+
+        </div>
+
+    </div>
+
+    <br><br>
+    <button id="przycisk">Pokaż historie</button>
+
+    <div id="historie">
+        <hr class="pozioma-linia">
+        <span id="pek">
+            <p>dfbdfb</p>
+        </span>
+        <br>
+        <p>Ostatnie wyniki:</p>
+        <br>
+        <table id="tabelka">
+            <tr>
+                <th><b>Nr losowania</b></th>
+            </tr>
+            <tr>
+                <th>Wynik</th>
+            </tr>
+        </table>
+        <br><br>
+        <table id="tabelka2">
+            <tr>
+                <th>Wynik</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+            </tr>
+            <tr>
+                <td>Częstotliwość wypadania</td>
+                <td class="jedyneczka">0</td>
+                <td class="dwojeczka">0</td>
+                <td class="trojeczka">0</td>
+                <td class="czworeczka">0</td>
+                <td class="piateczka">0</td>
+                <td class="szosteczka">0</td>
+            </tr>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

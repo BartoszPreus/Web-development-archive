@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zamowienia</title>
+    <link rel="stylesheet" href="cs.css">
+</head>
+<body>
+    <h1>Zamówienie ...</h1>
+    <p id="menu1">
+        <span id="liczbowo" onclick="czarnoBialy()">&nbsp;szata: [czarno-bialy]&nbsp;</span>
+    </p>
+    <br><br>
+    <form action="" id="wprowadzanie">
+        <fieldset>
+            <legend>Wprowadź dane</legend>
+                <label>Imię: <input type="text" id="imie"></label>
+                <br><br>
+                <label>Nazwisko: <input type="text" id="nazwisko" required></label>
+                <br>
+                <br>
+                <label>Proszę o fakturę do zamówienia<input type="checkbox" id="zaznaczanie" checked></label>
+                <br>
+                <br>
+                <label id="cos" class="lista1">Towar: <select  id="cos1" class="lista" name="typik1" onchange="funcyja()">
+                    <option id="kalosze" value="38,25">Kalosze</option>
+                    <option id="bambosze" value="18,34">Bambosze</option>
+                    <option id="sandały" value="93,45">Sandały</option>
+                    <option id="trampeczki" value="42,00" selected>Trampeczki</option>
+                    <option id="kumasze" value="64,11">Kumasze</option>
+                </select></label>
+                <br>
+                <br>
+                <p id="cena_netto">Cena netto: 42,00</p>
+                <br>
+                <br>
+                <p id="menu">
+                    <lable>Stawka VAT</lable>
+                    <span id="suwakowo" onclick="naSuwak()">&nbsp;[Suwak]&nbsp;</span>
+                </p>
+                <span id="kontrolka"></span>
+                <div id="zaznaczajki">
+                    <label><input name="kolko" id="koleczko" type="radio" value="0%" onclick="sprawdzanie()"> 0%</label>
+                    <br>
+                    <label><input name="kolko" id="koleczko" type="radio" value="3%" onclick="sprawdzanie()"> 3%</label>
+                    <br>
+                    <label><input name="kolko" id="koleczko" type="radio" value="7%" onclick="sprawdzanie()"> 7%</label>
+                    <br>
+                    <label><input name="kolko" id="koleczko" type="radio" value="23%" onclick="sprawdzanie()" checked> 23%</label>
+                </div>
+                <!-- PROBA ZBIERANIA WARTSCI DO SUWAKA  -->
+                <!-- <input type="range" min="0%" max="23%" list="ticks">
+                <datalist id="ticks">
+                    <option value="0%"></option>
+                    <option value="3%"></option>
+                    <option value="7%"></option>
+                    <option value="23%"></option>
+                </datalist> -->
+
+                <label>Preferowana data dostawy: <input name="datka" id="data" type="date" min="" value="" required></label>
+                <br>
+                <br>
+                <label>Twój e-mail: <input id="mailer" name="mailik" type="email" required></label>
+                <br>
+                <br>
+                <input type="submit" id="wysylanie" value="wyslij zamówienie">
+
+                <!-- <input type="range" name="rangeInput" min="1" max="4" oninput="updateTextInput(this.value);">
+
+                <output type="text" id="textInput" value="" ></output> -->
+
+
+        </fieldset>
+    </form>
+
+
+    <script>
+        //POBRANIE DATY
+        var data = new Date()
+        //POBRANIE DNIA Z DATY
+        var dzien = data.getDate() + 1
+        //POBRANIE MIESIĄCA Z DATY
+        var miesiac = data.getMonth() + 1
+        //POBRANIE ROKU Z DATY
+        var rok = data.getFullYear()
+
+        data = rok + '-' + miesiac + '-' + dzien;
+        //PODMIENIANIE KONKRETNYCH WLASCIWOSCI ATRYBUTOW NA NOWĄ DATĘ
+        document.getElementById("data").setAttribute("min", data)
+        document.getElementById("data").setAttribute("value", data)
+
+
+
+        var tablica = []
+        var wychodzenia = 0
+        var textinput = document.getElementById('textInput')
+        function updateTextInput(val) {
+            if (val == 1) {
+                wyjscie = '0%'
+            }
+            else if (val == 2) {
+                wyjscie = '3%'
+            }
+            else if (val == 3) {
+                wyjscie = '7%'
+            }
+            else if (val == 4) {
+                wyjscie = '23%'
+            }   
+            textinput = document.getElementById('textInput')
+            textinput.value = wyjscie;
+            tablica.push(wyjscie)
+            wychodzenia = wyjscie;
+            }
+
+
+        var wysylanie = document.getElementById('wysylanie')
+        var wybrane = document.getElementById('cos1')
+        var p = document.getElementById('cena_netto')
+        function funcyja() {
+            p.innerHTML = `Cena netto: ${wybrane.value}`
+        };
+        var menu = document.getElementById("menu")
+
+        var wartosc_kolek = 0
+        // kolka = document.getElementsByName('kolko')
+        // console.log(kolka[3].value)
+        var kolko = document.querySelector('input[name = "kolko"]:checked').value;
+        console.log(kolko);
+
+        var pomocnicza = 4
+        function sprawdzanie() {
+            kolko = document.querySelector('input[name = "kolko"]:checked').value;
+            if (kolko == '0%') {
+                pomocnicza = 1
+            }
+            else if (kolko == '3%') {
+                pomocnicza = 2
+            }
+            else if (kolko == '7%') {
+                pomocnicza = 3
+            }
+            else if (kolko == '23%') {
+                pomocnicza = 4
+            }
+            console.log(kolko);
+            tablica.push(kolko)
+            var pomoc_kolka = document.getElementById('koleczko')[0]
+            console.log(pomoc_kolka)
+        }
+        var wyniczkens = 0
+        function wynik() {
+            if (sprawdzanko == 1) {
+                wyniczkens = '0%'
+            }
+            else if (sprawdzanko == 2) {
+                wyniczkens = '3%'
+            }
+            else if (sprawdzanko == 3) {
+                wyniczkens = '7%'
+            }
+            else if (sprawdzanko == 4) {
+                wyniczkens = '23%'
+            }                                   
+            console.log(wyniczkens);
+        }
+
+        var datka = "2011-09-29"
+        var outpicik = 0
+        ktos = document.getElementById("ktos")
+        var outpicik = 0
+        ktos = document.getElementById("ktos")
+        function naSuwak() {
+            menu.innerHTML = `<span id="kolkowo" onclick="naKolka()">&nbsp;Stawka VAT [opcje]&nbsp;</span>`
+            let wartosc = document.getElementById("wprowadzanie")
+            kontrolka = document.getElementById("kontrolka")
+            zaznaczajki = document.getElementById("zaznaczajki")
+            console.log(kolko)
+            // kolko.style.visibility = 'visible'
+            kontrolka.innerHTML = `<input type="range" id="ktos" name="wartosc" min="1" max="4" value="${pomocnicza}" oninput="updateTextInput(this.value);">
+            <output type="text" id="textInput" value="${kolko}">${kolko}</output>`
+            kontrolka.style.visibility = 'visible'
+            zaznaczajki.style.visibility = `hidden`
+            zaznaczajki.style.height = '10px'
+            sprawdzanko = document.querySelector('input[name = "wartosc"]').value;
+        }
+
+        
+        function naKolka() {
+            menu.innerHTML = `<span id="suwakowo" onclick="naSuwak()">&nbsp;Stawka VAT [Suwak]&nbsp;</span>`
+            let wartosc = document.getElementById("wprowadzanie")
+            zaznaczajki = document.getElementById("zaznaczajki")
+            kontrolka = document.getElementById("kontrolka")
+            kontrolka.style.visibility = `hidden`
+            zaznaczajki.style.height = '80px'
+            zaznaczajki.style.visibility = `visible`
+            console.log(textinput.value)
+            tablica.push(textinput.value)
+            for (let z = 0; z < 4; z++) {
+                if (textinput.value === document.getElementsByName("kolko")[z].value) {
+                    document.getElementsByName("kolko")[z].checked = true;
+                    console.log(document.getElementsByName("kolko")[z].value)
+                }
+            }    
+            console.log(tablica)
+        }
+        function czarnoBialy() {
+            let menu1 = document.getElementById("menu1")
+            menu1.innerHTML = `<span id="kolkowo" onclick="zielony()">&nbsp;szata: [zielono mi]&nbsp;</span>`
+            let formularz = document.getElementById('wprowadzanie')
+            wprowadzanie.style.backgroundColor = 'black'
+            wprowadzanie.style.color = 'white'
+            document.body.style.backgroundColor = "rgb(219, 219, 219)";
+        }
+
+        function zielony() {
+            let menu1 = document.getElementById("menu1")
+            menu1.innerHTML = `<span id="kolkowo" onclick="czarnoBialy()">&nbsp;szata: [czarno-bialy]&nbsp;</span>`
+            let formularz = document.getElementById('wprowadzanie')
+            wprowadzanie.style.backgroundColor = 'rgb(58, 240, 170)'
+            wprowadzanie.style.color = 'black'
+            document.body.style.backgroundColor = "rgb(192, 254, 215)";
+            
+        }
+        var nazwisko = document.getElementById('nazwisko'),
+        mail = document.getElementById('mailik'),
+        dateczka = document.getElementById('data')
+        
+        function fun(event) {
+            console.log(tablica)       
+            var ostatni = tablica[tablica.length-1]
+            if (ostatni) {
+                var tablica2 = ostatni.split('%')
+                console.log(tablica2)
+                var numerek = parseInt(tablica2[0])
+                console.log(numerek) 
+            }
+            else {
+                numerek=23
+            }
+   
+            var liczenie = (parseFloat(wybrane.value) * (numerek/100) + parseFloat(wybrane.value)).toFixed(2)
+
+            var x = document.getElementById("mailer").value;
+            zaznaczenie = document.getElementById('zaznaczanie'),
+            zmienna = ''
+            if (zaznaczenie.checked==true) {
+                zmienna = 'Wystawiamy fakturę zgodnie z życzeniem klienta.'
+            }
+            else {
+                zmienna = 'Wystawiam paragon.'
+            }
+            // document.write = ``
+            event.preventDefault();
+            var imie = document.getElementById('imie')
+            document.body.style.backgroundColor = "rgb(192, 254, 215)";
+            document.body.innerHTML = `
+            <h1>ZAMOWIENIE ...</h1>
+            <br><br>
+            <h1>Dane klienta: </h1>
+            <br>
+            <p id="epek">Imię: ${imie.value}</p>
+            <p>Nazwisko: ${nazwisko.value}</p>
+            <p>E-mail: ${x} </p>
+            <p>${zmienna}</p>
+
+            <h1>Szczegóły zamówienia: </h1>
+            <br>
+            <p>Kwota netto: ${wybrane.value}</p>
+            <p>Stawka VAT: ${numerek}%</p>
+            <p>Do zapłaty: ${liczenie} </p>
+            <p>Przewidywana data dostawy: ${dateczka.value}</p>
+            `;
+            
+            var epek = document.getElementById('epek')
+            if (imie.value!=0) {
+                epek.style.visibility = 'visible'
+            }
+            else {
+                epek.style.visibility = 'hidden'
+            }
+            // console.log(tablica) 
+
+        };
+        const form = document.getElementById('wprowadzanie')
+        form.addEventListener('submit', fun);
+
+    </script>
+</body>
+</html>

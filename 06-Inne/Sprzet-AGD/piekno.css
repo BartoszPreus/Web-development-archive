@@ -1,0 +1,103 @@
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+label
+{
+    margin-bottom: 50px;
+}
+
+body {
+    background-image: url("./zdjecia/telo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: auto;
+    /* display: flex;
+    justify-content: center;
+    align-items: center; 
+    overflow: hidden; */
+}
+
+.rozpiska {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#formularz {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+fieldset {
+    width: 350px;
+    line-height: 22px;
+}
+
+span {
+    position: absolute;
+    top: 20;
+    left: 0;
+}
+
+[aria-label] {
+    position: relative;
+}
+
+[aria-label]::before {
+    content: attr(aria-label);
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 100%;
+    left: 70%;
+    background: #204fdc;
+    color: #fff;
+    padding: 5px;
+    border: 2px #ccc solid;
+    transition: .5s ease-in-out;
+    transition-property: opacity, visibility;
+    display: flex;
+    justify-content: end;
+   
+}
+
+[aria-label]:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+#grafika {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#wlacznik {
+    background-color: #4CAF50;
+    /* Green */
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    -webkit-transition-duration: 0.4s;
+    /* Safari */
+    transition-duration: 0.4s;
+    cursor: pointer;
+    background-color: white;
+    color: black;
+    border: 2px solid #4CAF50;
+}
+
+#wlacznik:hover {
+    background-color: #4CAF50;
+    color: white;
+}

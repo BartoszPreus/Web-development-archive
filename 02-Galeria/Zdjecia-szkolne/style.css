@@ -1,0 +1,135 @@
+body {
+    background-color: #f5f7fa;
+    padding: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-width: 100vh;
+    padding: 64px;
+    overflow-x: hidden; /* 
+    wyłącza możliwośc scrolowania w lewo prawo
+      */
+  }
+.container {
+    background-image: url("./pomoc/ap.png");
+    background-repeat: repeat;
+    border: solid 5px black;
+    box-shadow: 5px 9px 20px rgba(0, 0, 0, 0.45);
+}
+.napis {
+    background-color: rgb(45, 147, 72);
+    margin-left: 20%;
+    margin-right: 20%;
+    margin-top: 10px;
+    border: solid 10px rgba(136, 71, 6, 1);
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+h1 {
+    font-size: 70px;
+    text-align: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.gallery {
+    background-image: url("./pomoc/zielony2.png");
+    border: solid 10px rgba(136, 71, 6, 1);
+    border-radius: 15px;
+    margin: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+    padding: 64px;
+}
+.zdjatko {
+    border: solid 5px rgba(255,160,0, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 48px 2px rgba(0,0,0,0.5);
+    cursor: pointer; /* 
+    ikonka kursora sie zmienia podczas najechania
+      */
+    height: 200px;
+    width: 250px;
+    margin: 5px;
+    transform: scale(1);
+    transition: transform 0.3s;
+    justify-content: space-between;
+}
+.zdjatko:hover {
+    transform: scale(1.2);
+}
+.zdjatko img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.zoom {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: rgba(0,0,0,0.5);
+    height: 100vh;
+    width: 100vw;
+    left: 0;
+    top: 0;
+    position: fixed; /* wydluzenie naszego zoomka na cale body */
+    backdrop-filter: blur(2px);
+}
+.zoom.hidden {
+    display: none;
+}
+.zoom_img {
+    height: 800px;
+    width: 1200px;
+    border: solid 5px rgba(255, 160, 0, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 0 48px 2px rgba(0, 0, 0, 0.5);
+}
+.zoom_close {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 128px;
+    position: fixed;
+    right: 64px;
+    top: 64px;
+}
+.zoom_arrow {
+    border: none;
+    border-radius: 50%;
+    font-size: 120px;
+    height: 120px;
+    line-height: 120px;
+    transition: 0.3s;
+    position: absolute;
+    top: 50%;
+    width: 120px;
+}
+.zoom_close,
+.zoom_arrow {
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+.zoom_close:hover,
+.zoom_arrow:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+.zoom_arrow--left {
+    left: 5%;
+}
+.zoom_arrow--right {
+    right: 5%;
+}

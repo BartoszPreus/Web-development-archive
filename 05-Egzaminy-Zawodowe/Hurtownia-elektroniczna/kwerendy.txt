@@ -1,0 +1,4 @@
+Zapytanie 1: SELECT m.nazwa, m.ilosc, p.nazwaProd FROM materialy m JOIN producenci p ON m.Producenci_id = p.id WHERE ilosc > 9;
+Zapytanie 2: SELECT m.nazwa, p.nazwaProd FROM materialy m JOIN producenci p ON p.id = m.Producenci_id JOIN jednostki j ON j.id = m.Jednostki_id;
+Zapytanie 3: CREATE USER 'zaopatrzenie'@'localhost' IDENTIFIED BY 'Z@op@trzenie';
+Zapytanie 4: GRANT SELECT, UPDATE, INSERT, DELETE ON firma.* TO 'zaopatrzenie'@'localhost';

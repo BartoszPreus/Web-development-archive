@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css.css">
+    <title>Zadanie VoltoAmperki</title>
+</head>
+<body>
+
+    <a class=info href="#">Treść zadania<span>Wypełnij formularz zgodnie z tabliczkami znamionowymi urządzeń lub rzeczywistym poborem mocy</span></a>
+    <br></br>
+    <br></br>
+    <form class="text-form">
+    
+        <table id="tabelka">
+            <tr>
+                <th>lp</th>
+                <th>typ</th>
+                <th>Nazwa Urządzenia</th>
+                <th>Ilosc</th>
+                <th>Moc czynna [W]</th>
+            </tr>
+            <tr id="linijka1">
+                <td id="lp1">1</td>
+                <td id="lista"><label id="cos" class="lista1"><select id="cos1" class="lista" name="typik1">
+                            <option id="monitor" value="1.2">Monitor</option>
+                            <option id="drukarka" value="1.1">Drukarka</option>
+                            <option id="serwer" value="1.3">Serwer</option>
+                            <option id="ruter" value="1.4">Ruter</option>
+                            <option id="stacja" value="1.2">Stacja Kliencka</option>
+                        </select></label></td>
+                <td id="nazwa"><input id="nazwa1" type="text"></td>
+                <td id="ilosc1"><input id="ilosc1" type="number" min="1" max="1000" step="1" required></td>
+                <td id="moc1"><input id="moc1" type="number" min="0.1" max="10000" step="0.1" required></td>
+                </tr>
+
+            <tr id="linijka2">
+                <td id="lp2">2</td>
+                <td id="lista2"><label class="lista2" value="0"><select id="cos2" name="typik2">
+                            <option id="monitor" value="1.2">Monitor</option>
+                            <option id="drukarka" value="1.1">Drukarka</option>
+                            <option id="serwer" value="1.3">Serwer</option>
+                            <option id="ruter" value="1.4">Ruter</option>
+                            <option id="stacja" value="1.2">Stacja Kliencka</option>
+                        </select></label></td>
+                <td id="nazwa"><input id="nazwa2" type="text"></td>
+                <td id="ilosc2"><input id="ilosc2" type="number" min="1" max="1000" step="1" required></td>
+                <td id="moc2"><input id="moc2" type="number" min="0.1" max="10000" step="0.1" required></td>
+            </tr>
+            <tr id="linijka3">
+                <td id="lp3">3</td>
+                <td id="lista3"><label class="lista3" value="0"><select id="cos3" name="typik3">
+                            <option id="monitor" value="1.2">Monitor</option>
+                            <option id="drukarka" value="1.1">Drukarka</option>
+                            <option id="serwer" value="1.3">Serwer</option>
+                            <option id="ruter" value="1.4">Ruter</option>
+                            <option id="stacja" value="1.2">Stacja Kliencka</option>
+                        </select></label></td>
+                <td id="nazwa"><input id="nazwa3" type="text"></td>
+                <td id="ilosc3"><input id="ilosc3" type="number" min="1" max="1000" step="1" required></td>
+                <td id="moc3"><input id="moc3" type="number" min="0.1" max="10000" step="0.1" required></td>
+            </tr>
+            <tr id="linijka4">
+                <td id="lp4">4</td>
+                <td id="lista4"><label class="lista4" value="0"><select id="cos4" name="typik4">
+                            <option id="monitor" value="1.2">Monitor</option>
+                            <option id="drukarka" value="1.1">Drukarka</option>
+                            <option id="serwer" value="1.3">Serwer</option>
+                            <option id="ruter" value="1.4">Ruter</option>
+                            <option id="stacja" value="1.2">Stacja Kliencka</option>
+                        </select></label></td>
+                <td id="nazwa"><input id="nazwa4" type="text"></td>
+                <td id="ilosc4"><input id="ilosc4" type="number" min="1" max="1000" step="1" required></td>
+                <td id="moc4"><input id="moc4" type="number" min="0.1" max="10000" step="0.1" required></td>
+            </tr>
+            <tr id="linijka5">
+                <td id="lp5">5</td>
+                <td id="lista5"><label class="lista5" value="0"><select id="cos5" name="typik5">
+                            <option id="monitor" value="1.2">Monitor</option>
+                            <option id="drukarka" value="1.1">Drukarka</option>
+                            <option id="serwer" value="1.3">Serwer</option>
+                            <option id="ruter" value="1.4">Ruter</option>
+                            <option id="stacja" value="1.2">Stacja Kliencka</option>
+                        </select></label></td>
+                <td id="nazwa"><input id="nazwa5" type="text"></td>
+                <td id="ilosc5"><input id="ilosc5" type="number" min="1" max="1000" step="1" required></td>
+                <td id="moc5"><input id="moc5" type="number" min="0.1" max="10000" step="0.1" required></td>
+            </tr>
+        </table>
+        <input type="submit" name="zatwierdź" onclick="spisywanko(event)" value="Pokaż wyniki">
+
+            <p id="liczenie"></p>
+            <p id="wyniczek"></p>
+            
+            <br></br>
+            <hr style="height: 10px; background: gray; border: 0px;">
+        
+        <table id="tabelka2">
+            <tr>
+                <th>lp</th>
+                <th>typ</th>
+                <th>Nazwa Urządzenia</th>
+                <th>Ilosc</th>
+                <th>Moc pozorna [VA]</th>
+            </tr>
+        </table>
+        <script>
+            let formularz = document.forms[0]
+            var tabeleczka = document.getElementById("tabelka2");
+            let obliczajka = document.getElementsByTagName('p')[0]
+            // let coska = {$document.getElementById(cos).options[document.getElementById(cos2).selectedIndex].text}
+
+
+            
+            function spisywanko(event) {
+                event.preventDefault()
+                let licznik=0
+                let row = tabeleczka.insertRow(tabeleczka.rows.length);
+                row.insertCell(0).innerHTML = `1`;
+                row.insertCell(1).innerHTML = `${document.getElementById('cos1').options[document.getElementById('cos1').selectedIndex].text}`;
+                row.insertCell(2).innerHTML = document.getElementById("nazwa1").value
+                row.insertCell(3).innerHTML = formularz.ilosc1.value
+                row.insertCell(4).innerHTML = formularz.moc1.value*1.4*document.getElementById('cos1').value
+                licznik+=formularz.moc1.value * 1.4 * document.getElementById('cos1').value
+
+                let rowek = tabeleczka.insertRow(tabeleczka.rows.length);
+                rowek.insertCell(0).innerHTML = `2`;
+                rowek.insertCell(1).innerHTML = `${document.getElementById('cos2').options[document.getElementById('cos2').selectedIndex].text}`;
+                rowek.insertCell(2).innerHTML = document.getElementById("nazwa2").value
+                rowek.insertCell(3).innerHTML = formularz.ilosc2.value
+                rowek.insertCell(4).innerHTML = formularz.moc2.value*1.4*document.getElementById('cos2').value
+                licznik+=formularz.moc2.value * 1.4 * document.getElementById('cos2').value
+
+                let rowus = tabeleczka.insertRow(tabeleczka.rows.length);
+                rowus.insertCell(0).innerHTML = `3`;
+                rowus.insertCell(1).innerHTML = `${document.getElementById('cos3').options[document.getElementById('cos3').selectedIndex].text}`;
+                rowus.insertCell(2).innerHTML = document.getElementById("nazwa3").value
+                rowus.insertCell(3).innerHTML = formularz.ilosc3.value
+                rowus.insertCell(4).innerHTML = formularz.moc3.value*1.4*document.getElementById('cos3').value
+                licznik+=formularz.moc3.value * 1.4 * document.getElementById('cos3').value
+
+                let roweczek = tabeleczka.insertRow(tabeleczka.rows.length);
+                roweczek.insertCell(0).innerHTML = `4`;
+                roweczek.insertCell(1).innerHTML = `${document.getElementById('cos4').options[document.getElementById('cos4').selectedIndex].text}`;
+                roweczek.insertCell(2).innerHTML = document.getElementById("nazwa4").value
+                roweczek.insertCell(3).innerHTML = formularz.ilosc4.value
+                roweczek.insertCell(4).innerHTML = formularz.moc4.value*1.4*document.getElementById('cos4').value
+                licznik+=formularz.moc4.value * 1.4 * document.getElementById('cos4').value
+                
+                let romus = tabeleczka.insertRow(tabeleczka.rows.length);
+                romus.insertCell(0).innerHTML = `5`;
+                romus.insertCell(1).innerHTML = `${document.getElementById('cos5').options[document.getElementById('cos5').selectedIndex].text}`;
+                romus.insertCell(2).innerHTML = document.getElementById("nazwa5").value
+                romus.insertCell(3).innerHTML = formularz.ilosc5.value
+                romus.insertCell(4).innerHTML = formularz.moc5.value*1.4*document.getElementById('cos5').value
+                licznik+=formularz.moc5.value * 1.4 * document.getElementById('cos5').value
+            }
+        </script>
+</body>
+</html>

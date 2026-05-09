@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>El Device</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="div_marka">
+        <span>Marka: </span>
+        <select name="marka" id="marka" onchange="zmianaMarki()">
+            <option value="REMINGTON" selected>REMINGTON</option>
+            <option value="PHILIPS">PHILIPS</option>
+            <option value="Wybierz własne">Wybierz własne</option>
+        </select><br>
+    </div>
+    
+    <div id="div_model">
+        <span>Model: </span>
+        <select name="model" id="model" onchange="zmianaModelu()">
+            <option value="AC5860">AC5860</option>
+            <option value="D4740">D4740</option>
+        </select><br>
+    </div>
+    <div id="div_dane">
+        <form onsubmit="symulacja();return false">
+            <span>Rodzaj: </span>
+            <select name="rodzaj_suszarki" id="rodzaj_suszarki" disabled>
+                <option value="do użytku domowego" selected>do użytku domowego</option>
+                <option value="profesjonalne">profesjonalna</option>
+                <option value="turystyczna">turystyczna</option>
+            </select><br>
+            <span>Siła nawiewu: </span>
+            <input type="number" name="sila" id="sila" step="1" min="1" max="10" disabled value="2">
+            <span>rodzaje</span><br>
+            <span>Prędokść nawiewu: </span>
+            <input type="number" id="predkosc" name="predkosc" value="130" disabled>
+            <span>km/h</span><br>
+            <span>Regulacja temperatury: </span>
+            <input type="number" name="regulacja_temp" id="regulacja_temp" step="1" min="1" max="10" value="3" disabled>
+            <span>ustawienia</span><br>
+            <span>Generator jonów ujemnych: </span>
+            <select name="jony" id="jony" disabled>
+                <option value="JEST" selected>JEST</option>
+                <option value="NIE MA">NIE MA</option>
+            </select><br>
+            <span>Powłoka w suszarce: </span>
+            <input type="text" id="powloka" name="powloka" value="ceramiczna" disabled><br>
+            <span>Zdejmowany filtr: </span>
+            <select name="filtr" id="filtr" disabled>
+                <option value="TAK" selected>TAK</option>
+                <option value="NIE">NIE</option>
+            </select><br>
+            <span>Nakładki koncentrujące: </span>
+            <select name="nakladki" id="nakladki">
+                <option value="TAK">TAK</option>
+                <option value="NIE" selected>NIE</option>
+            </select><br>
+            <span>Zawarty dyfuzor: </span>
+            <select name="dyfuzor" id="dyfuzor">
+                <option value="TAK">TAK</option>
+                <option value="NIE" selected>NIE</option>
+            </select><br>
+            <span>Tłumik hałasu: </span>
+            <select name="tlumik" id="tlumik">
+                <option value="wbudowany">wbudowany</option>
+                <option value="osobno">osobno</option>
+                <option value="brak" selected>brak</option>
+            </select><br>
+            <span>Składana rączka: </span>
+            <select name="raczka" id="raczka" disabled>
+                <option value="TAK">TAK</option>
+                <option value="NIE" selected>NIE</option>
+            </select><br>
+            <span>Rodzaj silnika zasilającego: </span>
+            <select name="psu" id="psu" disabled>
+                <option value="AC" selected>AC</option>
+                <option value="DC">DC</option>
+            </select><br>
+            <span>Napięcie: </span>
+            <input type="number" name="voltage" id="voltage" value="230" step="1" min="100"  max="300" disabled>
+            <span>V</span><br>
+            <span>Moc: </span>
+            <input type="number" id="power" name="power" step="1" min="1" max="10000" value="2300" disabled>
+            <span>W</span><br>
+            <span>MTBF: </span>
+            <input type="number" name="MTBF" id="MTBF" step="1" min="1" max="1000" value="350" disabled>
+            <span>h</span><br>
+            <span>Rodzaj urządzenia: </span>
+            <input type="text" name="rodzaj_urz" id="rodzaj_urz" value="suszarka" disabled><br>
+            <span>Klasa energetyczna: </span>
+            <input type="text" name="klasa" id="klasa" pattern="([aA]{1}\+{0,3})|([a-gA-G]{1}\+?)" value="A" disabled><br>
+            <span>Szerokość: </span>
+            <input type="number" name="width" id="width" step="0,1" min="1" max="200" value="8" disabled>
+            <span>cm</span><br>
+            <span>Wysokość: </span>
+            <input type="number" name="height" id="height" step="0.1" min="1" max="200" value="25" disabled>
+            <span>cm</span><br>
+            <span>Długość: </span>
+            <input type="number" name="length" id="length" step="0.1" min="1" max="200" value="18" disabled>
+            <span>cm</span><br>
+            <span>Waga: </span>
+            <input type="number" name="weight" id="weight" step="1" min="10" max="10000" value="700" disabled>
+            <span>g</span><br>
+            <input type="submit" value="Zatwierdź" name="submit">
+        </form>
+    </div>
+
+
+    
+
+    <script>
+        
+        class ElDev {
+            /*Electricity device
+            property specification:
+                #psu - power supply (alternating current (1 or 'AC')/ direct current (0 or 'DC')
+                #voltage - supply voltage ([V])
+                #power - device power([W])
+                #status - device is on (1 or 'ON') or off (0 or 'OFF')
+                #usable - 'True' if usable
+                #powerOnCounter
+            out parameters:
+                voltage_in - input voltage 
+            method specification:
+                on(voltage_in='') - device enable
+                off() - device disable
+                report() - show status info
+            */
+                #psu; #voltage; #power; #status; #powerOnCounter; #usable
+            constructor(psu, voltage, power) {
+                this.#psu = psu
+                this.#voltage = voltage
+                this.#power = power
+                this.#status = 0
+                this.#powerOnCounter = 0
+                this.#usable = true
+            }
+
+            on(voltage_in='') {
+                //do implementacji własnej - zadanie domowe ? 5%
+                //if(voltage_in>voltage*1,05 || voltage_in<voltage*0,95)
+                if(this.#status==0){
+                    this.#status = 1
+                    this.#powerOnCounter++
+                }else{
+                    alert("Suszarka jest już włączona!")
+                }
+                
+            }
+
+            off() {
+                if(this.#status==1){
+                    this.#status = 0
+                }else alert("Suszarka jest już wyłączona!")
+                
+            }
+
+            report() {
+                let psu = ''
+                if (this.#psu == 1 || this.#psu == 'AC')
+                    psu = 'prądem zmiennym'
+                else psu = 'prądem stałym'
+                if (this.#status == 1 || this.#status == 'ON')
+                    status = 'włączone'
+                else status = 'wyłączone'
+                if (!this.#usable)
+                    status = 'uszkodzone'
+                return `Urządzenie zasilane ${psu} o napięciu nominalnym ${this.#voltage} [V] jest ${status}. Całkowita liczba uruchomień urządzenia: ${this.#powerOnCounter}.`   
+            }
+
+            statusik(){
+                return this.#status
+            }
+
+        }
+
+        class AGDDev extends ElDev {
+         /* AGD device
+                 property specification:
+                     #lCycles - life cycles,
+                     #width, #height, #depth - device size
+                     #weight - device weight
+                     #typeDev - e.g. fridge, toaster, electric kettle, iron, washing machine,
+                         hair dryer,  clothes dryer, razor, hair trimmer, dishwasher, cleaner, juicer, mixer, blender,
+                         coffee grinder, meat grinder, air humidifier, coffee machine, electric cooker, microwave,
+                         waffle maker, fryer, food processor, electric oven, planetary robot, steamer, mushroom dryer,
+                         fruit dryer, boiler, electric heater, freezer, hair curler,
+                     #n
+                         #MTBF - czas między awariami
+
+         */
+         #MTBF; #energyClass; #lCycles; #powerOnCounter; #typeDev; #width; #length; #height; #depth; #weight
+        constructor(psu, voltage, power, typeDev, energyClass, MTBF,  width, length, height, depth, weight) {
+            super(psu, voltage, power)
+            this.#MTBF = MTBF
+            this.#energyClass = energyClass
+            this.#lCycles = 0
+            this.#powerOnCounter = 0
+            this.#typeDev = typeDev
+            this.#width = width
+            this.#length = length
+            this.#height = height
+            this.#depth = depth
+            this.#weight = weight
+        }
+
+        size(asArray) {
+            if(this.#depth==0){
+                return `
+                Szerokość: ${this.#width}
+                Wysokość: ${this.#height}
+                Długość: ${this.#length}
+                `
+            }else{
+                return `
+                Szerokość: ${this.#width}
+                Wysokość: ${this.#height}
+                Długość: ${this.#length}
+                Głębokość: ${this.#depth}
+                `
+            }
+            
+        }
+
+        report() {
+            return `AGD dev. status: ${super.report()}`
+        }
+
+        statusik(){
+            return super.statusik()
+        }
+
+       }
+
+       class hair_dryer extends AGDDev {
+        /* Hair dryer
+                property specification:
+                    #marka
+                    #model
+                    #rodzaj -  suszarki profesjonalne; do użytku domowego; turystyczne
+                    #siła_nawiewu - może być kilka poziomów, nawiew może być słaby do stylizacji bądż też mocny do suszenia
+                    #prędkość_nawiewu -  odprędkości zależy jak szybko będą się włosy suszyć
+                    #regulacja_temp - czy jest funkcjazimnego nawiewu?
+                    #generator_jonów_ujemnych - W trakcie pracy takiego urządzenia wytwarzane są jony ujemne, które neutralizują ładunki dodatnie. Nie dochodzi do otwierania się łusek włosów, a tym samym włosy są lśniące i gładkie, nie puszą się i nie elektryzują, ich stylizacja jest o wiele prostsza.
+                    #powłoka_w_suszarce - ceramiczna lub turmalinowa
+                    #zdejmowany_filtr -  gęsta siatka założona w tylnej części suszarki; chronią mechanizm urządzenia przez zanieczyszczeniami. tak/nie
+                    #nakładki_koncentrujące - koncentrator pozwala na precyzyjne modelowanie włosów podczas suszenia. tablica
+                    #dyfuzor - nakładka do stylizacji. tak/nie
+                    #tłumiki_hałasu - niweluje hałas. wbudowany/osobno/nie ma
+                    #składana_rączka - składana rączka. tak/nie
+                    #temperatura
+
+
+        */
+            #marka; #model; #rodzaj; #siła_nawiewu ;#prędkość_nawiewu; #regulacja_temp; #generator_jonów_ujemnych; #powłoka_w_suszarce; #zdejmowany_filtr;#czy_zal_filtr; #nakładki_koncentrujące; #czy_zal_nakladki;#dyfuzor; #tłumiki_hałasu; #czy_zal_tlumik; #składana_rączka; #czy_zloz_raczka; #zywotnosc; #stan_sila;
+            constructor(psu, voltage, power, MTBF, typeDev, energyClass, width, length, height, depth, weight, marka, model, rodzaj, siła_nawiewu , prędkość_nawiewu, regulacja_temp, generator_jonów_ujemnych, powłoka_w_suszarce, zdejmowany_filtr, nakładki_koncentrujące, dyfuzor, tłumiki_hałasu, składana_rączka){
+                super(psu, voltage, power, MTBF, typeDev, energyClass, width, length, height, depth, weight)
+                this.#marka=marka
+                this.#model=model
+                this.#rodzaj=rodzaj
+                this.#siła_nawiewu=siła_nawiewu
+                this.#prędkość_nawiewu=prędkość_nawiewu
+                this.#regulacja_temp=regulacja_temp
+                this.#generator_jonów_ujemnych=generator_jonów_ujemnych
+                this.#powłoka_w_suszarce=powłoka_w_suszarce
+                this.#zdejmowany_filtr=zdejmowany_filtr
+                this.#nakładki_koncentrujące=nakładki_koncentrujące
+                this.#dyfuzor=dyfuzor
+                this.#tłumiki_hałasu=tłumiki_hałasu
+                this.#składana_rączka=składana_rączka
+                this.#zywotnosc=100
+                this.#czy_zal_filtr=1
+                this.#czy_zal_nakladki=0
+                if (this.#tłumiki_hałasu=="wbudowany") {
+                    this.#czy_zal_tlumik=1
+                }else{
+                    this.#czy_zal_tlumik=0
+                }
+                if(this.#składana_rączka=="TAK"){
+                    this.#czy_zloz_raczka=1
+                }else{
+                    this.#czy_zloz_raczka=0
+                }
+                this.#stan_sila=0
+            }
+
+
+            filtr_on(){
+                if(super.statusik()==0 && this.#czy_zal_filtr==0) {
+                    this.#czy_zal_filtr=1
+                }
+                else if(super.statusik()==1) {
+                    alert("Nie wymienisz filtru przy włączonej suszarce!")
+                }
+                else if(this.#czy_zal_filtr==1) {
+                    alert("Już masz założony filtr!")
+                }
+            }
+            filtr_off(){
+                if(super.statusik()==0 && this.#czy_zal_filtr==1) this.#czy_zal_filtr=0
+                else if(super.statusik()==1)alert("Nie wymienisz filtru przy włączonej suszarce!")
+                else if(this.#czy_zal_filtr==0) alert("Już masz zdjęty filtr!")
+            }
+
+            nakladki_on(nakladka){
+                if(this.#stan_sila==0 && this.#nakładki_koncentrujące=="TAK") this.#czy_zal_nakladki=1
+                else alert("Nie wymienisz nakladki przy działającej suszarce!")
+            }
+            nakladki_off(){
+                if(this.#stan_sila==0 && this.#nakładki_koncentrujące=="TAK") this.#czy_zal_nakladki=0
+                else alert("Nie wymienisz nakladki przy działającej suszarce!")
+            }
+            
+            tlumik_on(){
+                if(this.#tłumiki_hałasu=="osobno"){
+                    this.#czy_zal_tlumik=1
+                }else return "niemożliwa czynność"
+            }
+            tlumik_off(){
+                if(this.#tłumiki_hałasu=="osobno"){
+                    this.#czy_zal_tlumik=0
+                }else return "niemożliwa czynność"
+            }
+
+            raczka_zloz(){
+                this.#czy_zloz_raczka=1
+            }
+            raczka_rozloz(){
+                this.#czy_zloz_raczka=0
+                
+            }
+
+       }
+
+    
+        
+    </script>
+    <script src="mechanizmy.js"></script>
+
+
+</body>
+</html>

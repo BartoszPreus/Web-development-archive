@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>El Device</title>
+    <link rel="stylesheet" href="piekno.css">
+</head>
+
+<body>
+    <div class="rozpiska">
+    <span aria-label="1: Ruch planetarny
+    2: Tryb pulsacyjny
+    3: Tryb turbo
+    4: Tryb dziecko
+    5: Tryb czuwania">Rozpiska trybów pracy urządzenia</span>
+    </div>
+    <div id="formularz">
+        
+            <fieldset id="fieldsecik">
+                <legend>Wybierz parametry do robota kuchennego</legend>
+                <label id="linijki">firma
+                    <select name="firma" id="firma" onchange="zmianyMarek()"> 
+                        <option value="Tefal" id="Tefal"selected>Tefal</option>
+                        <option value="Bosch" id="Bosch">Bosch</option>
+                        <option value="Kenwood" id="Kenwood">Kenwood</option>
+                        <option value="Niestandardowy" id="Niestandardowy">Niestandardowy</option>
+                    </select>
+                </label>
+                <br>
+
+                <div name="seria">
+                    <label id="linijki">numer_seryjny
+                        <select name="numer_seryjny" id="numer_seryjny">
+                            <option value="BN650EU">BN650EU</option>
+                            <option value="CN650EU">CN650EU</option>
+                            <option value="DN650EU">DN650EU</option>
+                        </select>
+                    </label>
+                </div>
+                <br>
+                <div id="reszta">
+
+
+                <form onsubmit="przedstaw();return false">
+                <label id="linijki">Napięcie
+                    <input type="number" name="voltage" id="voltage" min="50" max="100" placeholder="60" value="60" disabled>
+                </label>
+                <br>
+                <label id="linijki">MTBF w [h]
+                    <input type="number" name="MTBF" id="MTBF" min="1000" max="10000" step="1000"  placeholder="5000" value="5000" disabled>
+                </label>
+                <br>
+                <label id="linijki">Rodzaj robota
+                    <select name="rodzaj_robota" id="rodzaj_robota">
+                        <option value="Robot planetarny" selected>Robot Planetarny</option>
+                        <option value="Robot Wielofunkcyjny">Robot Wielofunkcyjny</option>
+                        <option value="Mikser">Mikser</option>
+                        <option value="Malakser">Malakser</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Liczba obrotów
+                    <select name="liczba_obrotów" id="liczba_obrotów">
+                        <option value="1333" selected>1333</option>
+                        <option value="2444">2444</option>
+                        <option value="3556">3556</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Ilość Dostępnych trybów pracy
+                    <input type="number" name="dostępne_tryby_pracy" id="dostępne_tryby_pracy" min="3" max="5" required>
+                </label>
+                <br>
+                <label id="linijki">Łacznosc_WIFI
+                    <select name="lacznosc_WIFI" id="lacznosc_WIFI" disabled>
+                        <option value="TAK" selected>TAK</option>
+                        <option value="NIE">NIE</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Szatkownica
+                    <select name="szatkownica" id="szatkownica" disabled>
+                        <option value="TAK" selected>TAK</option>
+                        <option value="NIE">NIE</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Rodzaj wyświetlacza
+                    <select name="rozdzaj_wyswietlacza" id="rozdzaj_wyswietlacza" disabled>
+                        <option value="LCD" selected>LCD</option>
+                        <option value="LED">LED</option>
+                        <option value="ISP">ISP</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">ilosc_mieszadeł
+                    <input type="number" name="ilosc_mieszadel" id="ilosc_mieszadel" min="1" max="3" required>
+                </label>
+                <br>
+                <label id="linijki">ilosc_ostrzy
+                    <input type="number" name="ilosc_ostrzy" id="ilosc_ostrzy" min="1" max="3" required>
+                </label>
+                <br>
+
+                <label id="linijki">Wybierz swój zasilacz: 
+                <select name="psu" id="psu" disabled>
+                    <option value="1" selected>1 (AC)</option>
+                    <option value="2">2 (DC)</option>
+                </select>
+                </label>
+                <br>
+                <label id="linijki">Moc urządzenia w [W]
+                    <input type="number" name="power" id="power" placeholder="80" value="80" disabled>
+                </label>
+                <br>
+                <label id="linijki">Typ urządzenia
+                <select name="typeDev" id="typeDev" disabled>
+                    <option value="Robot kuchenny" selected>Robot kuchenny</option>
+                </select>
+                </label>
+                <br>
+                <label id="linijki">Klasa energetyczna urządzenia
+                <select name="energyClass" id="energyClass">
+                    <option value="A+++">A+++</option>
+                    <option value="A++">A++</option>
+                    <option value="A+">A+</option>
+                    <option value="A" selected>A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="G">G</option>
+                </select>
+                </label>
+                <br>
+                <label id="linijki">MTBF
+                    <select name="MTBF" id="MTBF" disabled>
+                        <option value="1000">1000</option>
+                        <option value="1500" selected>1500</option>
+                        <option value="2000">2000</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Szerokość urządzenia [w cm]
+                    <input type="number" name="width" id="width" min="15" max="40" step="25" required>
+                </label>
+                <br>
+                <label id="linijki">Wysokość urządzenia [w cm]
+                    <input type="number" name="height" id="height" min="25" max="50" step="25" required>
+                </label>
+                <br>
+                <label id="linijki">glebokosc [w l]
+                    <select name="depth" id="depth">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </label>
+                <br>
+                <label id="linijki">Waga urządzenia
+                    <input type="number" name="weight" id="weight" min="5" max="15" step="10" required>
+                </label>
+                <br>
+                <label id="linijki">Kolor
+                    <select name="kolor" id="kolor">
+                        <option value="bialy">bialy</option>
+                        <option value="szary">szary</option>
+                        <option value="czarny">czarny</option>
+                    </select>
+                </label>
+
+                <br><br>
+
+                <input type="submit" value="Zatwierdź">
+            </div>
+            <!-- //przy zaklikaniu jakis opcji pokaze nam sie tylko jedno pole np dodatkowe po tym jak zaklikamy model jakis konkretny, jezeli jednak tego nie zrobimy to bedzie mozna zaklikac wiekszosc z opcji zeby system mogl wygenerowac produkt konkretnie taki jaki chce klient. Ewentialnie mozna rowniez zrobic pole dzieki ktoremu mamy gotowce i proces formularza bedzie pomijany dzieki temu. -->
+
+    <!-- 5 procent -->
+    <!-- jezeli urzadzenie jest wlaczane po raz przykladowo 10 to po wylaczenie nie da sie go wlaczyc bo sie zepsulo
+
+    gdy urzadzenie chodzi za dlugo to wprawia sie w tak zwany tryb czuwania z mniejszym poborem pradu zeby sie tak nie
+    zuzywalo bo jezeli urzadzenie przejdzie przez pewien prog mocy jaka przez nie przeplynie to ma sie ono wylaczyc i
+    powiedziec ze sie przegrzalo lub lepiej zepsulo i jest potrzebne serwisowanie
+
+
+    narzedzie ktore bylo dlugo uzywane powinno byc w kolejce do umycia jako pierwsze bo jest najbardziej zuzyte i zabrudzone -->
+
+
+            </fieldset>
+        </form>
+    </div>
+    <script>
+
+        class ElDev {
+            /*Electricity device
+            property specification:
+                #psu - power supply (alternating current (1 or 'AC')/ direct current (0 or 'DC')
+                #voltage - supply voltage ([V])
+                #power - device power([W])
+                #status - device is on (1 or 'ON') or off (0 or 'OFF')
+                #usable - 'True' if usable
+                #powerOnCounter
+            out parameters:
+                voltage_in - input voltage 
+            method specification:
+                on(voltage_in='') - device enable
+                off() - device disable
+                report() - show status info
+            */
+            #psu; #voltage; #power; #status; #powerOnCounter; #usable; #voltage_in
+            constructor(psu, voltage, power, voltage_in, ) {
+                this.#psu = psu
+                this.#voltage = voltage
+                this.#power = power
+                this.#status = 0
+                this.#powerOnCounter = 0
+                this.#usable = true
+                this.#voltage_in = voltage_in
+
+            }
+            on(voltage_in) {
+                //do implementacji własnej - zadanie domowe ?
+                // NAPIECIE = VOLTAGE
+                // jezeli voltage_in > voltage {masz sie rozjebać}
+                // voltage input to nest to co bierze urzadzenie
+                // valtage to jest to co daje kontakt
+
+                // if (this.#voltage - voltage_in <= 20 && this.#voltage - voltage_in >= -20) {
+                //     this.#status = 1
+                // }
+                // if (this.#voltage - voltage_in >= 21 && this.#voltage - voltage_in <= 50) {
+                //     this.#status = 1
+                //     alert('Urządzenie ma za silny zasilacz => nie wytrzyma długo!!!')
+                //     //MA SIE SZYBCIEJ ZESPUC CZYLI PARAMETR JEST ZWIEKSZANY O SEKUNDE SZYBCIEJ
+                // }          
+                // if (this.#voltage - voltage_in >= 51) {
+                //     this.#status = 0                   
+                //     alert('Niestety urządzenie się spaliło')   
+                // }
+                // if (this.#voltage - voltage_in <= -21 && this.#voltage - voltage_in >= -50) {
+                //     this.#status = 1
+                //     alert('Urządzenie ma słaby zasilacz => nie wytrzyma długo!!!')
+                //     //MA SIE SZYBCIEJ ZESPUC CZYLI PARAMETR JEST ZWIEKSZANY O SEKUNDE SZYBCIEJ
+                // }   
+                // else {
+                //     this.#status = 0
+                //     alert('Niestety urządzenie nie wykrywa prądu')                    
+                // }
+                // this.#status = 1
+                if (this.#status == 0) {
+                    this.#status = 1
+                    this.#powerOnCounter++
+                    console.log(this.#status)
+                } else {
+                    alert("Robot pracuje już od jakiegoś czasu!")
+                }
+                                
+            }  
+
+
+            off() {
+                if (this.#status == 1) {
+                    this.#status = 0
+                    console.log(this.#status)
+                } else {
+                    alert("Robot nie pracuje już od jakiegoś czasu!")
+                }
+            }
+
+            report() {
+                let psu = ''
+                if (this.#psu == 1 || this.#psu == 'AC')
+                    psu = 'prądem zmiennym'
+                else psu = 'prądem stałym'
+                if (this.#status == 1 || this.#status == 'ON')
+                    status = 'włączone'
+                else status = 'wyłączone'
+                if (!this.#usable)
+                    status = 'uszkodzone'
+                return `Urządzenie zasilane ${psu} o napięciu nominalnym ${this.#voltage} [V] jest ${status}. Całkowita liczba uruchomień urządzenia: ${this.#powerOnCounter}.`
+            }
+
+        }
+
+        class AGDDev extends ElDev {
+            /* AGD device
+                    property specification:
+                        #lCycles - life cycles,
+                        #width, #height, #depth - device size
+                        #weight - device weight
+                        #typeDev - e.g. fridge, toaster, electric kettle, iron, washing machine,
+                            hair dryer,  clothes dryer, razor, hair trimmer, dishwasher, cleaner, juicer, mixer, blender,
+                            coffee grinder, meat grinder, air humidifier, coffee machine, electric cooker, microwave,
+                            waffle maker, fryer, food processor, electric oven, planetary robot, steamer, mushroom dryer,
+                            fruit dryer, boiler, electric heater, freezer, hair curler,
+                        #n
+                            #MTBF
+   
+            */
+            #MTBF; #energyClass; #lCycles; #powerOnCounter; #typeDev; #width; #height; #depth; #weight
+            constructor(psu, voltage, power, typeDev, energyClass, MTBF, width, height, depth, weight) {
+                super(psu, voltage, power)
+                this.#MTBF = MTBF
+                this.#energyClass = energyClass
+                this.#lCycles = 0
+                this.#powerOnCounter = 0
+                this.#typeDev = typeDev
+                this.#width = width
+                this.#height = height
+                this.#depth = depth
+                this.#weight = weight
+            }
+
+            size(asArray) {
+                return asArray ? [this.#width, this.#height, this.#depth] : { "width": this.#width, "height": this.#height, "depth": this.#depth }
+            }
+
+            report() {
+                return `AGD dev. status: ${super.report()}`
+            }
+
+        }
+
+        class FoodProcessor extends AGDDev {
+            #tryb_pracy; #pojemność; #sterowanie; #minutnik; #ilosc_programow_automatycznych; #gotowe_przepisy; #wielkosc_wyswietlacz; #rodzaj_wyswietlacza; #lacznosc_WIFI; #waga; #aplikacja; #kompatybilny_system_operacyjny; #pokrywa_kielicha; #naczynie_do_gotowania; #pokrywa; #rodzaj_mieszadła; #marka; #firma; #ostrze; #rodzaj_wyświetlacza; #dostępne_tryby_pracy; #kolor; #moc_silnika; #moc_grzewcza; #rodzaj_robota; #liczba_obrotów; #szatkownica; #numer_seryjny; #akcesoria_w_zestawie; #rodzaje_ostrzy; #rodzaje_mieszadel; #ilosc_ostrzy; #ilosc_mieszadeł
+
+
+            constructor(psu, voltage, power, typeDev, energyClass, MTBF, width, height, depth, weight, kolor, firma, numer_seryjny, rodzaj_robota, liczba_obrotów, rodzaj_wyswietlacza, ilosc_mieszadeł, ilosc_ostrzy, szatkownica, dostępne_tryby_pracy, lacznosc_WIFI) {
+                super(psu, voltage, power, typeDev, energyClass, MTBF, width, height, depth, weight)
+                this.#kolor = kolor
+                // this.#marka = marka
+                this.#firma = firma
+                this.#numer_seryjny = numer_seryjny
+                this.#rodzaj_robota = rodzaj_robota
+                this.#liczba_obrotów = liczba_obrotów
+                this.#rodzaj_wyswietlacza = rodzaj_wyswietlacza
+                this.#ilosc_mieszadeł = ilosc_mieszadeł
+                this.#ilosc_ostrzy = ilosc_ostrzy
+                this.#szatkownica = szatkownica
+                // this.#waga = waga
+                this.#rodzaje_mieszadel = 1
+                // this.#rodzaje_ostrzy = rodzaje_ostrzy
+                this.#dostępne_tryby_pracy = dostępne_tryby_pracy
+                this.#minutnik = true
+                this.#lacznosc_WIFI = lacznosc_WIFI
+                this.#aplikacja = 0
+                this.#kompatybilny_system_operacyjny = 0
+                this.#moc_silnika = power
+                this.#moc_grzewcza = power
+                this.#ostrze = 1
+                // this.#tryb_pracy = dostępne_tryby_pracy
+            // document.onload => ()
+
+                
+
+                // this.#MTBF = MTBF
+                // this.#energyClass = energyClass
+                // this.#lCycles = 0
+                // this.#powerOnCounter = 0
+                // this.#typeDev = typeDev
+                // this.#width = width
+                // this.#height = height
+                // this.#depth = depth
+                // this.#weight = weight
+            }   
+
+            report() {
+                return `Aktualny status robota kuchennego: ${super.report()}`
+            }
+
+            zmien_tryb_pracy(zmiennica) {
+                if (this.status!=1) {
+                    this.#tryb_pracy = zmiennica
+                    return `Zmieniono tryb pracy na ${zmiennica}.`
+                }
+                else {
+                    return `Najpierw należy wyłączyć urządzenie. Zrób to, a potem naciśnij mnie jeszcze raz!`
+                }
+                // return `Zmieniono tryb pracy na  ${zmiennica}.`
+            }
+
+            zmien_mieszadlo(zmiennica2) {
+                if (this.status != 1) {
+                    if (this.#tryb_pracy != zmiennica2) {
+                        this.#tryb_pracy = zmiennica2
+                        return `Zmieniono mieszadło na to z numerem: ${zmiennica2}.`
+                    }
+                    else {
+                        alert("Masz już zamocowane to mieszadło")
+                    }
+                }
+                else {
+                    alert('Najpierw należy wyłączyć urządzenie. Zrób to, a potem naciśnij mnie jeszcze raz!')
+                }
+            }
+
+
+
+            zmien_ostrze(zmiennica3) {
+                if (this.status != 1) {
+                    if (this.#ostrze != zmiennica3) {
+                        this.#ostrze = zmiennica3
+                        return `Zmieniono ostrze na to z numerem: ${zmiennica3}.`
+                    }
+                    else {
+                        alert("Masz już zainstalowane to ostrze")
+                    }
+                }
+                else {
+                    alert('Najpierw należy wyłączyć urządzenie. Zrób to, a potem naciśnij mnie jeszcze raz!')
+                }
+            }
+
+
+
+
+            wyswietl_dostepne_tryby_pracy(zmiennica2) {
+            
+            }
+
+        }
+
+    </script>
+    
+
+<script src="dzialnko.js"></script>
+<p id="pek"></p>
+</body>
+
+</html>

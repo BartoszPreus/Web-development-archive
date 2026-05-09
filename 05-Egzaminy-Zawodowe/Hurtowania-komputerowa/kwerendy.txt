@@ -1,0 +1,4 @@
+Zapytanie 1: SELECT nazwa, opis, cena FROM podzespoly WHERE opis LIKE "Procesor%";
+Zapytanie 2: SELECT id, nazwa FROM podzespoly WHERE dostepnosc = '1' AND cena < 400;
+Zapytanie 3: SELECT p.nazwa, t.kategoria FROM podzespoly p JOIN typy t ON t.id = p.typy_id; 
+Zapytanie 4: ALTER TABLE typy ADD COLUMN opis TEXT;

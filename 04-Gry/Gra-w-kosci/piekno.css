@@ -1,0 +1,112 @@
+body {
+    background-color: rgba(111, 71, 241, 0.447)
+}
+
+#machanie {
+    background-color: rgb(251, 232, 209);
+    border-radius: 15px;
+    -webkit-box-shadow: 9px 4px 1px 1px #383838;
+    box-shadow: 9px 4px 1px 1px #383838;
+    text-align: center;
+    padding-top: 10px;
+}   
+
+
+h1 {
+    margin-bottom: 0px;
+}
+
+img {
+    margin-top: 0px;
+}
+
+
+#animated-gif { 
+    animation-play-state: paused;
+}
+
+.pozioma-linia {
+    width: 200px;
+}
+
+
+.wertykalny-tekst {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    color: orange;
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+}
+
+.pozioma-linia {
+    border: none;
+    border-top: 2px solid #000;
+    width: 50%;
+    margin: 10px auto;
+}
+
+#pozycjonowanie {
+    display: flex;
+    margin-top: 25px;
+    -webkit-box-shadow: 9px 4px 1px 1px #383838;
+    box-shadow: 9px 4px 1px 1px #383838;
+    visibility: hidden;
+}
+
+
+#statystyki1 {
+    background-color: rgb(251, 232, 209);
+    margin-top: 25px;
+    border: solid 10px orange;
+    flex: 1;
+    padding: 10px;
+    margin: 0;
+}
+
+#statystyki2 {
+    background-color: rgb(251, 232, 209);
+    margin-top: 25px;
+    border: solid 10px orange;
+    flex: 3;
+    padding-left: 10px;
+    padding-bottom: 0px;
+    margin: 0;
+    border-left: solid 2px orange;
+}
+
+table,
+td,
+th {
+    border: dotted orange;
+}
+
+#pek {
+    margin-bottom: 0px;
+    padding: 0px;
+    display: block;
+    height: 30px;
+}
+
+#przycisk {
+    background-color: rgb(251, 232, 209);
+    width: 100%;
+    height: 30px;
+    visibility: hidden;
+}
+
+#tabelka2 {
+    margin-bottom: 20px;
+}
+
+#historie {
+    visibility: hidden;
+    background-color: rgb(255, 213, 98);
+    border-radius: 15px;
+    padding: 20px;
+    -webkit-box-shadow: 9px 4px 1px 1px #383838;
+    box-shadow: 9px 4px 1px 1px #383838;
+
+}

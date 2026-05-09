@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Zadanko formularzanko</title>
+</head>
+<body>
+    <div id="tytul"><h1>Formularz zamówienia</h1></div>
+    <div id="menu">Menu</div>
+    <div id="reszta">
+        <form>
+           <legend>Wprowadź dane:</legend></br>
+           <legend>Podaj nazwę towaru:</legend>
+           <input type="text" name="nazwa_towaru" required></br></br>
+           <legend>Podaj ilość towaru[szt.]:</legend> 
+           <input type="number" name="ilosc_towaru" min="1" step="1" required></br></br>
+           <legend>Podaj cenę towaru[netto/szt]:</legend>
+           <input type="number" name="cena" min="0.01" step="0.01" required></br></br>
+           <input type="submit" value="Sprawdż" name="sprawdz">
+           <input type="reset" value="Wyczyść" name="reset">
+        </form>
+    </div>
+    <p id="obliczenia"></p>
+    <p id="wynik"></p>
+    <script src="skryptowanko.js"></script>
+</body>
+</html>

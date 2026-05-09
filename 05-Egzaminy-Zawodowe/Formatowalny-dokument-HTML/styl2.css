@@ -1,0 +1,69 @@
+* {
+    font-family: Georgia;
+}
+
+#baner {
+    background-color: #824555;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#gora1,
+#gora2 {
+    background-color: #A26475;
+    color: white;
+    width: 30%;
+    height: 300px;
+}
+
+#gora3 {
+    background-color: #A26475;
+    color: white;
+    width: 40%;
+    height: 300px;
+    text-align: right;
+}
+
+#glowny {
+    background-color: #F0EAE2;
+    padding: 50px;
+}
+
+#stopka {
+    background-color: #824555;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+table,
+td,
+th {
+    border: solid 2px #69293A;
+    padding: 7px;
+    border-collapse: collapse;
+}
+
+ul {
+    list-style: square;
+}
+
+#pierwszy {
+    background-color: red;
+}
+
+#drugi {
+    background-color: green;
+}
+
+#trzeci {
+    background-color: blue;
+}
+
+#gora1,
+#gora2,
+#gora3 {
+    float: left;
+}
+

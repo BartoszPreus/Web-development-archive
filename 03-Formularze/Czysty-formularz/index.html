@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Formularz z przyciskiem generującym losowe pola</title>
+</head>
+
+<body>
+    <h1>Formularz z przyciskiem generującym losowe pola</h1>
+
+    <form action="#" method="post">
+
+        <label for="text-input">Pole tekstowe:</label>
+        <input type="text" id="text-input" name="text-input"><br><br>
+
+        <label for="email-input">Pole email:</label>
+        <input type="email" id="email-input" name="email-input"><br><br>
+
+        <label for="password-input">Pole hasła:</label>
+        <input type="password" id="password-input" name="password-input"><br><br>
+
+        <label for="number-input">Pole liczbowe:</label>
+        <input type="number" id="number-input" name="number-input"><br><br>
+
+        <label for="range-input">Pole zakresu:</label>
+        <input type="range" id="range-input" name="range-input"><br><br>
+
+        <label for="color-input">Pole wyboru koloru:</label>
+        <input type="color" id="color-input" name="color-input"><br><br>
+
+        <label for="date-input">Pole daty:</label>
+        <input type="date" id="date-input" name="date-input"><br><br>
+
+        <label for="time-input">Pole czasu:</label>
+        <input type="time" id="time-input" name="time-input"><br><br>
+
+        <label for="datetime-input">Pole daty i czasu:</label>
+        <input type="datetime-local" id="datetime-input" name="datetime-input"><br><br>
+
+        <label for="month-input">Pole miesiąca i roku:</label>
+        <input type="month" id="month-input" name="month-input"><br><br>
+
+        <label for="week-input">Pole tygodnia i roku:</label>
+        <input type="week" id="week-input" name="week-input"><br><br>
+
+        <label for="url-input">Pole URL:</label>
+        <input type="url" id="url-input" name="url-input"><br><br>
+
+        <label for="search-input">Pole wyszukiwania:</label>
+        <input type="search" id="search-input" name="search-input"><br><br>
+
+        <label for="tel-input">Pole telefonu:</label>
+        <input type="tel" id="tel-input" name="tel-input"><br><br>
+
+        <label for="file-input">Pole wyboru pliku:</label>
+        <input type="file" id="file-input" name="file-input"><br><br>
+
+        <label for="checkbox-input-1">Pole wyboru (checkbox):</label>
+        <input type="checkbox" id="checkbox-input-1" name="checkbox-input-1" value="1">
+        <label for="checkbox-input-1">Opcja 1</label>
+        <input type="checkbox" id="checkbox-input-2" name="checkbox-input-2" value="2">
+        <label for="checkbox-input-2">Opcja 2</label>
+        <input type="checkbox
+        		id="checkbox-input-3" name="checkbox-input-3" value="3">
+		<label for="checkbox-input-3">Opcja 3</label><br><br>
+
+		<label for="radio-input-1">Pole wyboru (radio):</label>
+		<input type="radio" id="radio-input-1" name="radio-input" value="1">
+		<label for="radio-input-1">Opcja 1</label>
+		<input type="radio" id="radio-input-2" name="radio-input" value="2">
+		<label for="radio-input-2">Opcja 2</label>
+		<input type="radio" id="radio-input-3" name="radio-input" value="3">
+		<label for="radio-input-3">Opcja 3</label><br><br>
+
+		<label for="select-input">Pole wyboru (select):</label>
+		<select id="select-input" name="select-input">
+			<option value="1">Opcja 1</option>
+			<option value="2">Opcja 2</option>
+			<option value="3">Opcja 3</option>
+		</select><br><br>
+
+		<input type="submit" value="Wyślij">
+
+	</form>
+
+	<button onclick="losowePola()">Wygeneruj losowe pola</button>
+
+	<script>
+        function losowePola() {
+            var pola = document.getElementsByTagName("input");
+            for (var i = 0; i < pola.length; i++) {
+                if (pola[i].type != "hidden" && pola[i].type != "submit") {
+                    pola[i].value = Math.floor(Math.random() * 100);
+                }
+            }
+
+            var select = document.getElementById("select-input");
+            select.value = Math.floor(Math.random() * 3) + 1;
+        }
+    </script>
+
+</body>
+</html>

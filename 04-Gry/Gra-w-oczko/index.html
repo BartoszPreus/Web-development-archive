@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="piekno.css">
+    <title>Gra w oczko</title>
+</head>
+<body>
+    
+    <div id="przyciski">
+        <button id="nowa" onclick="funkcyja()">Biorę kartę</button>
+        <button id="pass" onclick="funkcyja2()">Pasuję</button>
+    </div>
+
+    <div id="ulozenie">
+
+        <div id="lewy">
+            <span id="zdjecia"></span>
+            <p id="duze">Twoja łapa.</p>
+        </div>
+        <div id="prawy">
+            <p id="duze">Łapa CPU.</p>
+        </div>
+    </div>
+    <div id="wyniczki">
+        <span id="pierwszy">
+           <p id="wynik1"></p> 
+        </span>
+        <span id="drugi">
+            <p id="wynik2"></p>
+        </span>
+        
+    </div>
+    <div id="pasek">
+        <div class="range-container">
+            <span class="range-text">Gracz</span>
+            <input id="inpucior" type="range" min="1" max="21" value="11" step="1" disabled>
+            <span class="range-text">CPU</span>
+        </div>
+        <br>
+        <div id="podawajka">
+        </div>
+        
+        <button id="resetButton" style="visibility: hidden;">Następna runda.</button>
+    </div>
+    <div id="oczka">
+        <p id="gracz" style="visibility: hidden;">Gracz: </p>
+        <p id="cpu" style="visibility: hidden;">CPU: </p>        
+    </div>
+    <script src="dynamika.js"></script>
+</body>
+</html>
+

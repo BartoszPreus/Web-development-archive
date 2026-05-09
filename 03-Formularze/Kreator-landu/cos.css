@@ -1,0 +1,64 @@
+body {
+    background-image: url(./zdj.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.formularz {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-image: url(./tlo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 700px;
+    height: 700px;  */
+}
+
+/* .zdjecie {
+    background-image: url(./papier.jpg);
+    opacity: 0.5;
+} */
+
+fieldset {
+    border: none;
+}
+
+
+p {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 30px;
+    margin-bottom: 0px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* #obrazek {
+    position: absolute;
+    right: 20;
+    left: 5;
+    width: 340px;
+    height: 560px;
+    opacity: 0.5;
+} */
+
+
+.demo-wrap {
+    overflow: hidden;
+    position: relative;
+}
+
+.demo-bg {
+    opacity: 0.8;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.demo-content {
+    position: relative;
+}

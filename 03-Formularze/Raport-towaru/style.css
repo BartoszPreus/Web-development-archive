@@ -1,0 +1,48 @@
+body{
+    margin: 5px;
+    background-color: rgb(205, 230, 252);
+}
+
+#tytul {
+    display: block;
+    min-height: 50px;
+    background-color: rgb(98, 182, 255);
+    padding: 10px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+#menu {
+    display: block;
+    width: 100px;
+    padding: 10px;
+    float: left;
+    background-color: rgb(161, 211, 255);
+    border-radius: 20px;
+    min-height: 500px;
+}
+
+#reszta {
+    display: block;
+    padding: 10px;
+    float: left;
+}
+
+input[type=number]:focus{
+    background-color: rgb(161, 211, 255);
+}
+input[type=text]:focus{
+    background-color: rgb(161, 211, 255);
+}
+
+#obliczenia{
+    display: block;
+    float: left;
+    padding-top: -2px;
+}
+
+#wynik{
+    display: block;
+    position: relative;
+}

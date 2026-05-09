@@ -1,0 +1,10 @@
+remis: Potyczka nie została rozstrzygnięta.
+wygrana (ze względu na większy ilość punktów): Wygrałeś!
+wygrana bota: Wygrał oponent.
+
+
+pasek start -> środek mapy
+pozniej w zaleznosci kto wygrywa w ta strone przesuwa się pasek (użytkownik = win - pasek w lewo)
+koniec gry następuje wtedy kiedy pasek osiągnie konkretną wartość 
+
+Wygrane każdego rozdania są zliczane.
